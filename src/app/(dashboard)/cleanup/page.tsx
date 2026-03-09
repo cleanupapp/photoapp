@@ -59,7 +59,7 @@ export default function CleanupPage() {
     const [enhancedUrl, setEnhancedUrl] = useState<string | null>(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [theme, setTheme] = useState<'parisian' | 'city'>('parisian');
+    const [theme, setTheme] = useState<'parisian' | 'city' | 'beach'>('parisian');
 
     const supabase = createClient();
 
@@ -270,18 +270,24 @@ export default function CleanupPage() {
                                         </div>
                                     )}
 
-                                    <div className="flex bg-muted/30 p-2 rounded-xl mb-4 max-w-md mx-auto relative z-10">
+                                    <div className="flex bg-muted/30 p-2 rounded-xl mb-4 max-w-xl mx-auto relative z-10 w-full overflow-x-auto snap-x">
                                         <button
                                             onClick={() => setTheme('parisian')}
-                                            className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 ${theme === 'parisian' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
+                                            className={`flex-1 min-w-[140px] py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 snap-center ${theme === 'parisian' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
                                         >
-                                            Parisian Haute Couture
+                                            Parisian Couture
                                         </button>
                                         <button
                                             onClick={() => setTheme('city')}
-                                            className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 ${theme === 'city' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
+                                            className={`flex-1 min-w-[140px] py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 snap-center ${theme === 'city' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
                                         >
-                                            Soho Street Casual
+                                            Soho Casual
+                                        </button>
+                                        <button
+                                            onClick={() => setTheme('beach')}
+                                            className={`flex-1 min-w-[140px] py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 snap-center ${theme === 'beach' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
+                                        >
+                                            Tropical Beach
                                         </button>
                                     </div>
 

@@ -57,7 +57,8 @@ export async function POST(req: NextRequest) {
 
         const prompts: Record<string, string> = {
             parisian: "Award-winning high-fashion editorial photograph, gorgeous supermodel wearing breathtaking haute couture luxury designer clothing, posing confidently with an elegant posture. Standing inside a spectacular opulent Parisian penthouse with tall floor-to-ceiling windows, bright sunbeams, crystal chandeliers. Masterpiece, photorealistic, 8k resolution, cinematic studio lighting, highly detailed, Vogue magazine cover.",
-            city: "Candid award-winning street style photography, gorgeous model wearing effortlessly chic casual clothing, stylish but approachable everyday outfit (e.g. designer denim, nice jacket or premium knitwear), posing naturally. Standing on a vibrant sunlit street in Soho New York or London, shallow depth of field, beautiful bokeh, sunny daylight, cinematic 35mm lens, masterpiece, photorealistic, 8k resolution, highly detailed."
+            city: "Candid award-winning street style photography, gorgeous model wearing effortlessly chic casual clothing, stylish but approachable everyday outfit (e.g. designer denim, nice jacket or premium knitwear), posing naturally. Standing on a vibrant sunlit street in Soho New York or London, shallow depth of field, beautiful bokeh, sunny daylight, cinematic 35mm lens, masterpiece, photorealistic, 8k resolution, highly detailed.",
+            beach: "Award-winning swimwear and resort wear fashion photography, gorgeous model wearing elegant high-end chic summer clothing or premium swimwear, posing confidently on a pristine white sand tropical beach. Crystal clear turquoise water, bright sunny day, perfect tan glowing skin, palm trees in the background, cinematic golden hour lighting, masterpiece, 8k resolution, highly detailed, Vogue summer editorial."
         };
 
         const targetPrompt = prompts[theme] || prompts['parisian'];
