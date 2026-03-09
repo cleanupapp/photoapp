@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
         const prompts: Record<string, string> = {
             parisian: "Award-winning high-fashion editorial photograph, gorgeous supermodel wearing breathtaking haute couture luxury designer clothing, posing confidently with an elegant posture. Standing inside a spectacular opulent Parisian penthouse with tall floor-to-ceiling windows, bright sunbeams, crystal chandeliers. Masterpiece, photorealistic, 8k resolution, cinematic studio lighting, highly detailed, Vogue magazine cover.",
             city: "Candid award-winning street style photography, gorgeous model wearing effortlessly chic casual clothing, stylish but approachable everyday outfit (e.g. designer denim, nice jacket or premium knitwear), posing naturally. Standing on a vibrant sunlit street in Soho New York or London, shallow depth of field, beautiful bokeh, sunny daylight, cinematic 35mm lens, masterpiece, photorealistic, 8k resolution, highly detailed.",
-            beach: "Award-winning swimwear and resort wear fashion photography, gorgeous model wearing elegant high-end chic summer clothing or premium swimwear, posing confidently on a pristine white sand tropical beach. Crystal clear turquoise water, bright sunny day, perfect tan glowing skin, palm trees in the background, cinematic golden hour lighting, masterpiece, 8k resolution, highly detailed, Vogue summer editorial."
+            beach: "Award-winning swimwear and resort wear fashion photography, gorgeous model wearing elegant high-end chic summer clothing or premium swimwear, facing the camera directly, clear visible face, medium portrait shot, posing confidently on a pristine white sand tropical beach. Crystal clear turquoise water, bright sunny day, perfect tan glowing skin, palm trees in the background, cinematic golden hour lighting, masterpiece, 8k resolution, highly detailed, Vogue summer editorial."
         };
 
         const targetPrompt = prompts[theme] || prompts['parisian'];
@@ -85,15 +85,25 @@ export async function POST(req: NextRequest) {
 
         console.log(`[Clean Up API] Stage 2: Face-Swap Enhancement to restore exact identity...`);
         const swapStart = Date.now();
-        const swapOutput: any = await fal.subscribe("fal-ai/face-swap", {
-            input: {
-                swap_image_url: falImageUrl,
-                base_image_url: newBodyUrl,
-                workflow_type: "user_hair",
-                upscale: true,
-                sync_mode: false // CRITICAL: Stop proxy connection from dropping early
+        let swapOutput: any;
+
+        try {
+            swapOutput = await fal.subscribe("fal-ai/face-swap", {
+                input: {
+                    swap_image_url: falImageUrl,
+                    base_image_url: newBodyUrl,
+                    workflow_type: "user_hair",
+                    upscale: true,
+                    sync_mode: false // CRITICAL: Stop proxy connection from dropping early
+                }
+            });
+        } catch (swapError: any) {
+            console.error(`[Clean Up API] Face Swap Failed:`, swapError.message || swapError);
+            if (swapError.message?.includes('Unprocessable Entity') || swapError.status === 422) {
+                throw new Error("The AI generated a beautiful scene, but could not detect a clear face to swap your identity onto. Please click Generate again to reroll the composition.");
             }
-        });
+            throw swapError;
+        }
 
         let finalImageUrl = swapOutput.image?.url || swapOutput.data?.image?.url || swapOutput.images?.[0]?.url || swapOutput.data?.images?.[0]?.url;
 
