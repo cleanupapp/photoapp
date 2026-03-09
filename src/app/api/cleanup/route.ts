@@ -137,9 +137,31 @@ export async function POST(req: NextRequest) {
         const { data: urlData } = supabase.storage.from("photos").getPublicUrl(filePath);
         console.log(`[Clean Up API] Successfully generated pristine luxury composite: ${urlData.publicUrl}`);
 
+        console.log(`[Clean Up API] Finding or creating '1-Click Cleanups' project for user gallery.`);
+        let { data: project } = await supabase.from('projects').select('id').eq('user_id', user.id).eq('name', '1-Click Cleanups').single();
+        if (!project) {
+            const { data: newProject } = await supabase.from('projects').insert({
+                user_id: user.id,
+                name: '1-Click Cleanups',
+                description: 'Automated gallery for 1-Click Clean Up tool creations'
+            }).select('id').single();
+            project = newProject;
+        }
+
+        if (project) {
+            console.log(`[Clean Up API] Saving photo to database under project ${project.id}.`);
+            await supabase.from('photos').insert({
+                project_id: project.id,
+                user_id: user.id,
+                original_url: urlData.publicUrl,
+                file_name: `cleanup-${theme}-${Date.now()}.jpg`,
+                status: 'enhanced'
+            });
+        }
+
         return NextResponse.json({
             success: true,
-            enhancedUrl: urlData.publicUrl
+            imageUrl: urlData.publicUrl
         });
 
     } catch (error: any) {

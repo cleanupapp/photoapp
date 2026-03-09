@@ -12,6 +12,7 @@ const navItems = [
     { icon: FolderOpen, label: "Projects", to: "/projects" },
     { icon: Image, label: "My Models", to: "/models" },
     { icon: Sparkles, label: "1-Click Clean Up", to: "/cleanup" },
+    { icon: Image, label: "Gallery", to: "/dashboard/gallery" },
     { icon: CreditCard, label: "Billing", to: "/settings?tab=billing" },
     { icon: Settings, label: "Settings", to: "/settings" },
     { icon: HelpCircle, label: "Help", to: "/faq" },
