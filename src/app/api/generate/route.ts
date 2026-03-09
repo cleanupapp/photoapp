@@ -40,6 +40,16 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'imageUrl is required' }, { status: 400 });
         }
 
+        let originalBuffer: Buffer;
+        if (imageUrl.startsWith('data:')) {
+            const base64Data = imageUrl.split(',')[1];
+            originalBuffer = Buffer.from(base64Data, 'base64');
+        } else {
+            const imageRes = await fetch(imageUrl);
+            const imageBufferRaw = await imageRes.arrayBuffer();
+            originalBuffer = Buffer.from(imageBufferRaw);
+        }
+
         let finalPrompt = "";
         let finalStrength = 0.45;
         let finalConditioningScale = 0.60;
@@ -63,9 +73,7 @@ export async function POST(req: NextRequest) {
         let imageSizeParam: any = { width: 768, height: 1024 };
 
         try {
-            const aspectRes = await fetch(imageUrl);
-            const aspectBuffer = Buffer.from(await aspectRes.arrayBuffer());
-            const dimensions = sizeOf(aspectBuffer);
+            const dimensions = sizeOf(originalBuffer);
             if (dimensions && dimensions.width && dimensions.height) {
                 let w = dimensions.width;
                 let h = dimensions.height;
@@ -84,10 +92,7 @@ export async function POST(req: NextRequest) {
         }
 
         console.log(`Uploading pristine Editor image buffer to Fal storage to prevent memory overflow...`);
-        const preRes = await fetch(imageUrl);
-        const preBufRaw = await preRes.arrayBuffer();
-        const originalBuffer = Buffer.from(preBufRaw);
-        const falFile = new File([originalBuffer], "upload.jpg", { type: "image/jpeg" });
+        const falFile = new File([new Uint8Array(originalBuffer)], "upload.jpg", { type: "image/jpeg" });
         const falImageUrl = await fal.storage.upload(falFile);
         console.log(`Editor Uploaded securely to: ${falImageUrl}`);
 

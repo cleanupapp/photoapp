@@ -59,6 +59,7 @@ export default function CleanupPage() {
     const [enhancedUrl, setEnhancedUrl] = useState<string | null>(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [theme, setTheme] = useState<'parisian' | 'city'>('parisian');
 
     const supabase = createClient();
 
@@ -117,7 +118,8 @@ export default function CleanupPage() {
                     ...(token ? { "Authorization": `Bearer ${token}` } : {})
                 },
                 body: JSON.stringify({
-                    imageUrl: publicUrl
+                    imageUrl: publicUrl,
+                    theme: theme
                 })
             });
 
@@ -267,6 +269,21 @@ export default function CleanupPage() {
                                             {error}
                                         </div>
                                     )}
+
+                                    <div className="flex bg-muted/30 p-2 rounded-xl mb-4 max-w-md mx-auto relative z-10">
+                                        <button
+                                            onClick={() => setTheme('parisian')}
+                                            className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 ${theme === 'parisian' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
+                                        >
+                                            Parisian Haute Couture
+                                        </button>
+                                        <button
+                                            onClick={() => setTheme('city')}
+                                            className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all duration-300 ${theme === 'city' ? 'bg-background shadow-sm border border-border/50 text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'}`}
+                                        >
+                                            Soho Street Casual
+                                        </button>
+                                    </div>
 
                                     <Button
                                         onClick={processCleanup}

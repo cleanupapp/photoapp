@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
         }
 
         const body = await req.json();
-        const { imageUrl } = body;
+        const { imageUrl, theme = 'parisian' } = body;
 
         if (!imageUrl) {
             return NextResponse.json({ error: "No image provided for cleanup." }, { status: 400 });
@@ -35,25 +35,40 @@ export async function POST(req: NextRequest) {
 
         console.log(`[Clean Up API] Starting BRIA Processing for photo: ${imageUrl}`);
 
-        console.log(`[Clean Up API] Downloading original photo to assess dimensions...`);
-        let imageRes = await fetch(imageUrl);
-        const buf = await imageRes.arrayBuffer();
-        const originalBuffer = Buffer.from(buf);
-        const base64 = originalBuffer.toString('base64');
-        const dataUrl = `data:image/png;base64,${base64}`;
+        console.log(`[Clean Up API] Handling original photo to assess dimensions...`);
+        let originalBuffer: Buffer;
+        if (imageUrl.startsWith('data:')) {
+            const base64Data = imageUrl.split(',')[1];
+            originalBuffer = Buffer.from(base64Data, 'base64');
+        } else {
+            const imageRes = await fetch(imageUrl);
+            const buf = await imageRes.arrayBuffer();
+            originalBuffer = Buffer.from(buf);
+        }
+        const falFile = new File([new Uint8Array(originalBuffer)], "upload.jpg", { type: "image/jpeg" });
+        const falImageUrl = await fal.storage.upload(falFile);
 
         const metadata = await sharp(originalBuffer).metadata();
         const origWidth = metadata.width || 1024;
         const origHeight = metadata.height || 1024;
 
-        console.log(`[Clean Up API] Stage 1: Midjourney-Style Base Generation (New Clothing, Posture, Luxury Scene)`);
+        console.log(`[Clean Up API] Stage 1: Midjourney-Style Base Generation [Theme: ${theme}]`);
         const aiStart = Date.now();
+
+        const prompts: Record<string, string> = {
+            parisian: "Award-winning high-fashion editorial photograph, gorgeous supermodel wearing breathtaking haute couture luxury designer clothing, posing confidently with an elegant posture. Standing inside a spectacular opulent Parisian penthouse with tall floor-to-ceiling windows, bright sunbeams, crystal chandeliers. Masterpiece, photorealistic, 8k resolution, cinematic studio lighting, highly detailed, Vogue magazine cover.",
+            city: "Candid award-winning street style photography, gorgeous model wearing effortlessly chic casual clothing, stylish but approachable everyday outfit (e.g. designer denim, nice jacket or premium knitwear), posing naturally. Standing on a vibrant sunlit street in Soho New York or London, shallow depth of field, beautiful bokeh, sunny daylight, cinematic 35mm lens, masterpiece, photorealistic, 8k resolution, highly detailed."
+        };
+
+        const targetPrompt = prompts[theme] || prompts['parisian'];
+
         const i2iInput: any = {
-            image_url: dataUrl,
-            prompt: "Award-winning high-fashion editorial photograph, gorgeous supermodel wearing breathtaking haute couture luxury designer clothing, posing confidently with an elegant posture. Standing inside a spectacular opulent Parisian penthouse with tall floor-to-ceiling windows, bright sunbeams, crystal chandeliers. Masterpiece, photorealistic, 8k resolution, cinematic studio lighting, highly detailed, Vogue magazine cover.",
+            image_url: falImageUrl,
+            prompt: targetPrompt,
             strength: 0.90, // Massive transformation: drastically alters clothes, posture, and background
             num_inference_steps: 40, // Ultra-high quality
-            enable_safety_checker: false
+            enable_safety_checker: false,
+            sync_mode: false // CRITICAL: Stop proxy connection from dropping early
         };
 
         const output: any = await fal.subscribe("fal-ai/flux-general/image-to-image", {
@@ -71,10 +86,11 @@ export async function POST(req: NextRequest) {
         const swapStart = Date.now();
         const swapOutput: any = await fal.subscribe("fal-ai/face-swap", {
             input: {
-                swap_image_url: dataUrl,
+                swap_image_url: falImageUrl,
                 base_image_url: newBodyUrl,
                 workflow_type: "user_hair",
-                upscale: true
+                upscale: true,
+                sync_mode: false // CRITICAL: Stop proxy connection from dropping early
             }
         });
 
