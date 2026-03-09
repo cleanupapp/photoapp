@@ -161,7 +161,7 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({
             success: true,
-            imageUrl: urlData.publicUrl
+            enhancedUrl: urlData.publicUrl
         });
 
     } catch (error: any) {
