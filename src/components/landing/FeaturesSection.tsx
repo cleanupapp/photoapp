@@ -38,7 +38,7 @@ const features = [
 
 const FeaturesSection = () => {
   return (
-    <section className="py-24 bg-gradient-cream">
+    <section className="py-24 bg-gradient-dark">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -47,12 +47,12 @@ const FeaturesSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="font-body text-sm uppercase tracking-[0.2em] text-accent mb-4">
-            Why Lumière
+          <p className="font-body text-sm uppercase tracking-[0.2em] text-primary mb-4 font-semibold">
+            Why ModelPic
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-4">
             Enhancement Designed for{" "}
-            <span className="italic">the Industry</span>
+            <span className="italic text-gradient-nova">the Industry</span>
           </h2>
           <p className="font-body text-muted-foreground max-w-xl mx-auto">
             Every tool, preset, and workflow is crafted specifically for fashion, beauty, and commercial photography.
@@ -69,8 +69,8 @@ const FeaturesSection = () => {
               transition={{ delay: i * 0.1, duration: 0.5 }}
               className="bg-background rounded-lg p-8 shadow-soft hover:shadow-elevated transition-shadow group"
             >
-              <div className="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-                <feature.icon className="w-5 h-5 text-accent" />
+              <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
+                <feature.icon className="w-5 h-5 text-primary drop-shadow-[0_0_8px_rgba(200,245,66,0.5)]" />
               </div>
               <h3 className="font-display text-lg font-semibold text-foreground mb-2">
                 {feature.title}

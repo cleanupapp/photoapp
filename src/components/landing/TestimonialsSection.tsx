@@ -7,13 +7,13 @@ const testimonials = [
   {
     name: "Sophia R.",
     role: "Fashion Model, NYC",
-    quote: "Lumière gives me agency-quality retouching in minutes. My comp card photos have never looked better.",
+    quote: "ModelPic gives me agency-quality retouching in minutes. My comp card photos have never looked better.",
     stars: 5,
   },
   {
     name: "James K.",
     role: "Talent Manager",
-    quote: "We process 200+ photos a week. Lumière cut our editing time by 80% while keeping the natural look our clients demand.",
+    quote: "We process 200+ photos a week. ModelPic cut our editing time by 80% while keeping the natural look our clients demand.",
     stars: 5,
   },
   {
@@ -26,7 +26,7 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-24 bg-primary text-primary-foreground">
+    <section className="py-24 bg-gradient-dark">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -35,11 +35,11 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="font-body text-sm uppercase tracking-[0.2em] text-gold-light mb-4">
-            Trusted by Professionals
+          <p className="font-body text-sm uppercase tracking-[0.2em] text-primary mb-4 font-semibold">
+            Industry Trusted
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-4">
-            What Our Users <span className="italic">Say</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-4">
+            Used by <span className="text-gradient-nova italic">Top Agencies</span>
           </h2>
         </motion.div>
 
@@ -53,9 +53,9 @@ const TestimonialsSection = () => {
               transition={{ delay: i * 0.15, duration: 0.5 }}
               className="bg-charcoal-light/50 rounded-lg p-8"
             >
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: t.stars }).map((_, j) => (
-                  <Star key={j} className="w-4 h-4 fill-gold text-gold" />
+              <div className="flex gap-1 mb-6">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-primary text-primary drop-shadow-[0_0_8px_rgba(200,245,66,0.3)]" />
                 ))}
               </div>
               <p className="font-body text-sm leading-relaxed text-primary-foreground/80 mb-6 italic">

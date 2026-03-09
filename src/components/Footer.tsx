@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
-            <h3 className="font-display text-xl font-semibold mb-4">Lumière</h3>
+            <h3 className="font-display text-xl font-semibold mb-4">ModelPic</h3>
             <p className="font-body text-sm text-primary-foreground/60 leading-relaxed">
               AI-powered photo enhancement for models, agencies, and creators who demand advert-ready quality.
             </p>
@@ -53,7 +53,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-center">
           <p className="font-body text-xs text-primary-foreground/40">
-            © {new Date().getFullYear()} Lumière. All rights reserved.
+            © {new Date().getFullYear()} ModelPic. All rights reserved.
           </p>
         </div>
       </div>

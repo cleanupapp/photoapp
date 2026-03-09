@@ -21,7 +21,7 @@ const CTASection = () => {
             <span className="italic text-gradient-gold">Portfolio?</span>
           </h2>
           <p className="font-body text-muted-foreground mb-8 max-w-lg mx-auto">
-            Join thousands of models and agencies using Lumière to create advert-ready imagery. Start free — no credit card required.
+            Join thousands of models and agencies using ModelPic to create advert-ready imagery. Start free — no credit card required.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button size="lg" className="w-full sm:w-auto font-body text-base bg-gradient-gold text-primary-foreground shadow-gold hover:opacity-90" asChild>

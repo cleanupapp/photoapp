@@ -14,7 +14,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-6">
         <Link href="/" className="font-display text-xl font-semibold tracking-wide text-foreground">
-          Lumière
+          ModelPic
         </Link>
 
         <div className="hidden md:flex items-center gap-8">

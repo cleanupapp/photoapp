@@ -5,7 +5,7 @@ import beforeAfterImage from "@/assets/before-after.jpg";
 
 const BeforeAfterSection = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 bg-background overflow-hidden">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -14,14 +14,14 @@ const BeforeAfterSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="font-body text-sm uppercase tracking-[0.2em] text-accent mb-4">
-            The Lumière Difference
+          <p className="font-body text-sm uppercase tracking-[0.2em] text-primary mb-4 font-semibold">
+            See the Difference
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-4">
-            Polished, Not <span className="italic">Processed</span>
+            Studio Quality, <span className="italic text-gradient-nova">Instantly</span>
           </h2>
           <p className="font-body text-muted-foreground max-w-xl mx-auto">
-            See how Lumière enhances photos while preserving the natural beauty, skin texture, and identity that makes each model unique.
+            See how ModelPic enhances photos while preserving the natural beauty, skin texture, and identity that makes each model unique.
           </p>
         </motion.div>
 
@@ -32,16 +32,19 @@ const BeforeAfterSection = () => {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto"
         >
-          <div className="rounded-lg overflow-hidden shadow-elevated">
-            <img
-              src={beforeAfterImage.src}
-              alt="Before and after photo enhancement showing natural, realistic retouching"
-              className="w-full h-auto"
-            />
+          <div className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-nova border border-border/50 group">
+            <div className="relative aspect-[4/3] md:aspect-[16/9] w-full bg-muted">
+              {/* After Image (Base) */}
+              <img
+                src={beforeAfterImage.src}
+                alt="Before and after photo enhancement showing natural, realistic retouching"
+                className="w-full h-auto"
+              />
+            </div>
           </div>
           <div className="flex justify-between mt-4 px-4">
             <span className="font-body text-xs uppercase tracking-widest text-muted-foreground">Before</span>
-            <span className="font-body text-xs uppercase tracking-widest text-accent">After — Editorial Preset</span>
+            <span className="font-body text-xs uppercase tracking-widest text-primary">After — Editorial Preset</span>
           </div>
         </motion.div>
 

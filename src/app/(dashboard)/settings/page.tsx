@@ -288,7 +288,7 @@ const Settings = () => {
                             <div>
                                 <h3 className="font-display text-sm font-semibold text-foreground mb-2">Sign Out</h3>
                                 <p className="font-body text-xs text-muted-foreground mb-3">
-                                    Sign out of your Lumière account on this device.
+                                    Sign out of your ModelPic account on this device.
                                 </p>
                                 <Button variant="outline" onClick={handleSignOut}>
                                     <LogOut className="w-4 h-4 mr-2" /> Sign Out

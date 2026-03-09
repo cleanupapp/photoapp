@@ -50,7 +50,7 @@ const Dashboard = () => {
                 <div className="flex items-center justify-between mb-8">
                     <div>
                         <h1 className="font-display text-2xl font-semibold text-foreground">Welcome, {displayName}</h1>
-                        <p className="font-body text-sm text-muted-foreground mt-1">Your Lumière studio</p>
+                        <p className="font-body text-sm text-muted-foreground mt-1">Your ModelPic studio</p>
                     </div>
                     <Button variant="gold" className="hidden lg:flex" asChild>
                         <Link href="/projects"><Plus className="w-4 h-4 mr-2" /> New Project</Link>

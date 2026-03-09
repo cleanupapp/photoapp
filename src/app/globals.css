@@ -4,32 +4,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-border: hsl(40 15% 88%);
-  --color-input: hsl(40 15% 88%);
-  --color-ring: hsl(38 65% 52%);
-  --color-background: hsl(40 20% 97%);
-  --color-foreground: hsl(220 20% 10%);
+  --color-border: hsl(240 10% 15%);
+  --color-input: hsl(240 10% 15%);
+  --color-ring: hsl(81 90% 60%);
+  --color-background: hsl(240 10% 4%);
+  --color-foreground: hsl(0 0% 98%);
 
-  --color-primary: hsl(220 15% 12%);
-  --color-primary-foreground: hsl(40 20% 97%);
+  --color-primary: hsl(81 90% 60%);
+  --color-primary-foreground: hsl(240 10% 4%);
 
-  --color-secondary: hsl(40 12% 90%);
-  --color-secondary-foreground: hsl(220 15% 12%);
+  --color-secondary: hsl(240 10% 10%);
+  --color-secondary-foreground: hsl(0 0% 98%);
 
-  --color-destructive: hsl(0 72% 51%);
-  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
 
-  --color-muted: hsl(40 10% 92%);
-  --color-muted-foreground: hsl(220 10% 46%);
+  --color-muted: hsl(240 10% 10%);
+  --color-muted-foreground: hsl(240 5% 65%);
 
-  --color-accent: hsl(38 65% 52%);
-  --color-accent-foreground: hsl(220 15% 8%);
+  --color-accent: hsl(81 90% 60%);
+  --color-accent-foreground: hsl(240 10% 4%);
 
-  --color-popover: hsl(40 20% 97%);
-  --color-popover-foreground: hsl(220 20% 10%);
+  --color-popover: hsl(240 10% 4%);
+  --color-popover-foreground: hsl(0 0% 98%);
 
-  --color-card: hsl(40 15% 95%);
-  --color-card-foreground: hsl(220 20% 10%);
+  --color-card: hsl(240 10% 6%);
+  --color-card-foreground: hsl(0 0% 98%);
 
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
@@ -89,63 +89,63 @@
     font-family: 'DM Sans', sans-serif;
   }
 
-  .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(38 65% 52%), hsl(42 70% 62%));
+  .text-gradient-nova {
+    background: linear-gradient(135deg, hsl(81 90% 60%), hsl(100 80% 50%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .bg-gradient-gold {
-    background: linear-gradient(135deg, hsl(38 65% 52%), hsl(42 70% 62%));
+  .bg-gradient-nova {
+    background: linear-gradient(135deg, hsl(81 90% 60%), hsl(100 80% 50%));
   }
 
   .bg-gradient-dark {
-    background: linear-gradient(180deg, hsl(220 15% 8%), hsl(220 15% 16%));
+    background: linear-gradient(180deg, hsl(240 10% 4%), hsl(240 10% 8%));
   }
 
   .bg-gradient-cream {
-    background: linear-gradient(180deg, hsl(40 30% 98%), hsl(40 20% 94%));
+    background: linear-gradient(180deg, hsl(240 10% 4%), hsl(240 10% 6%));
   }
 
   .shadow-soft {
-    box-shadow: 0 4px 24px -4px hsl(220 15% 12% / 0.06);
+    box-shadow: 0 4px 24px -4px hsla(81, 90%, 60%, 0.05);
   }
 
   .shadow-elevated {
-    box-shadow: 0 12px 40px -8px hsl(220 15% 12% / 0.12);
+    box-shadow: 0 12px 40px -8px hsla(81, 90%, 60%, 0.15);
   }
 
-  .shadow-gold {
-    box-shadow: 0 8px 32px -6px hsl(38 65% 52% / 0.25);
+  .shadow-nova {
+    box-shadow: 0 8px 32px -6px hsla(81, 90%, 60%, 0.25);
   }
 }
 
 .dark {
-  --color-border: hsl(220 12% 20%);
-  --color-input: hsl(220 12% 20%);
-  --color-ring: hsl(38 65% 52%);
-  --color-background: hsl(220 15% 8%);
-  --color-foreground: hsl(40 15% 92%);
+  --color-border: hsl(240 10% 15%);
+  --color-input: hsl(240 10% 15%);
+  --color-ring: hsl(81 90% 60%);
+  --color-background: hsl(240 10% 4%);
+  --color-foreground: hsl(0 0% 98%);
 
-  --color-primary: hsl(40 20% 95%);
-  --color-primary-foreground: hsl(220 15% 8%);
+  --color-primary: hsl(81 90% 60%);
+  --color-primary-foreground: hsl(240 10% 4%);
 
-  --color-secondary: hsl(220 12% 18%);
-  --color-secondary-foreground: hsl(40 15% 92%);
+  --color-secondary: hsl(240 10% 10%);
+  --color-secondary-foreground: hsl(0 0% 98%);
 
-  --color-destructive: hsl(0 62% 30%);
-  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
 
-  --color-muted: hsl(220 12% 18%);
-  --color-muted-foreground: hsl(220 8% 55%);
+  --color-muted: hsl(240 10% 10%);
+  --color-muted-foreground: hsl(240 5% 65%);
 
-  --color-accent: hsl(38 65% 52%);
-  --color-accent-foreground: hsl(220 15% 8%);
+  --color-accent: hsl(81 90% 60%);
+  --color-accent-foreground: hsl(240 10% 4%);
 
-  --color-popover: hsl(220 15% 10%);
-  --color-popover-foreground: hsl(40 15% 92%);
+  --color-popover: hsl(240 10% 4%);
+  --color-popover-foreground: hsl(0 0% 98%);
 
-  --color-card: hsl(220 15% 12%);
-  --color-card-foreground: hsl(40 15% 92%);
+  --color-card: hsl(240 10% 6%);
+  --color-card-foreground: hsl(0 0% 98%);
 }
