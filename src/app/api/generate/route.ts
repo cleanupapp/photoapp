@@ -83,22 +83,30 @@ export async function POST(req: NextRequest) {
             console.warn("Could not determine image dimensions. Defaulting to 768x1024.");
         }
 
+        console.log(`Uploading pristine Editor image buffer to Fal storage to prevent memory overflow...`);
+        const preRes = await fetch(imageUrl);
+        const preBufRaw = await preRes.arrayBuffer();
+        const originalBuffer = Buffer.from(preBufRaw);
+        const falFile = new File([originalBuffer], "upload.jpg", { type: "image/jpeg" });
+        const falImageUrl = await fal.storage.upload(falFile);
+        console.log(`Editor Uploaded securely to: ${falImageUrl}`);
+
         const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
         const supabaseAdmin = require('@supabase/supabase-js').createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_KEY);
 
         // STAGE 1: Enhance the Scene / Body Background (Preserve pose)
         const i2iInput: any = {
-            image_url: imageUrl,
+            image_url: falImageUrl,
             prompt: finalPrompt,
             image_size: imageSizeParam,
             strength: finalStrength,
             num_inference_steps: 30,
             enable_safety_checker: false,
-            sync_mode: false, // CRITICAL: Must be false so we get an HTTPS URL, not a Base64 string that crashes Stage 2
+            sync_mode: false, // CRITICAL: Bypass 10-second edge timeout
             controlnets: [
                 {
                     path: finalControlNet,
-                    control_image_url: imageUrl,
+                    control_image_url: falImageUrl,
                     conditioning_scale: finalConditioningScale
                 }
             ]
@@ -115,33 +123,6 @@ export async function POST(req: NextRequest) {
         }
 
         let currentGeneratedUrl = i2iOutput.images ? i2iOutput.images[0].url : i2iOutput.data?.images[0]?.url;
-
-        // STAGE 2: Zero-Shot Face Swap (If Model is selected)
-        if (model && model.safetensors_url) {
-            console.log(`Step 2: Reference Face mapped! Applying Zero-Shot Face Swap via [fal-ai/face-swap]...`);
-
-            const swapInput = {
-                swap_image_url: model.safetensors_url, // The user's uploaded reference face
-                base_image_url: currentGeneratedUrl,   // The freshly enhanced body/scene 
-                workflow_type: "user_hair",
-                upscale: true
-            };
-
-            const swapOutput: any = await fal.subscribe("fal-ai/face-swap", {
-                input: swapInput,
-                logs: true
-            });
-
-            if (swapOutput && swapOutput.image && swapOutput.image.url) {
-                currentGeneratedUrl = swapOutput.image.url;
-            } else if (swapOutput && swapOutput.data && swapOutput.data.image && swapOutput.data.image.url) {
-                currentGeneratedUrl = swapOutput.data.image.url;
-            } else {
-                console.error("Failed to swap face, falling back to enhanced image.", swapOutput);
-            }
-        } else {
-            console.log(`Step 2: Skipped (No Face Reference selected).`);
-        }
 
         console.log(`Fal.ai generation complete in ${(Date.now() - aiStart) / 1000}s`);
 
