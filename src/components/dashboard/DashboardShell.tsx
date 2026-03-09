@@ -38,7 +38,9 @@ const DashboardShell = ({ children }: { children: ReactNode }) => {
             {/* Sidebar */}
             <aside className="fixed left-0 top-0 bottom-0 w-64 bg-card border-r border-border hidden lg:flex flex-col">
                 <div className="p-6">
-                    <Link href="/" className="font-display text-xl font-semibold text-foreground">ModelPic</Link>
+                    <Link href="/">
+                        <img src="/modelpic-logo.jpg" alt="ModelPic Logo" className="h-8 w-auto object-contain" />
+                    </Link>
                 </div>
                 <nav className="flex-1 px-4 space-y-1">
                     {navItems.map((item) => {
@@ -78,7 +80,9 @@ const DashboardShell = ({ children }: { children: ReactNode }) => {
                     {/* Mobile header */}
                     <div className="lg:hidden mb-8">
                         <div className="flex items-center justify-between mb-4">
-                            <Link href="/" className="font-display text-xl font-semibold text-foreground">ModelPic</Link>
+                            <Link href="/">
+                                <img src="/modelpic-logo.jpg" alt="ModelPic Logo" className="h-7 w-auto object-contain" />
+                            </Link>
                             <Button variant="outline" size="sm" onClick={handleSignOut}>
                                 <LogOut className="w-4 h-4" />
                             </Button>
